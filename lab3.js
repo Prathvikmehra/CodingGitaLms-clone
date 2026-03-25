@@ -5,7 +5,7 @@ const app = express();
 app.use(express.json());
 
 // connnect with database
-mongoose.connect('mongodb+srv://prathvikmehra_db_user:Yo3Nt7ejdvjoE7Ya@cluster0.fdgougg.mongodb.net/?appName=Cluster0')
+mongoose.connect("mongodb+srv://prathvikmehra_db_user:Yo3Nt7ejdvjoE7Ya@cluster0.fdgougg.mongodb.net/db7")
     .then(() => console.log('Connected to MongoDB'))
     .catch((err) => console.error('Could not connect to MongoDB', err));
     
@@ -17,16 +17,25 @@ const userSchema = new mongoose.Schema({
     _id: Number,
     name: {
         type:String,
-        required:true
+        minlength:[2,"name must be 2 characters"]
     },
     email: {
         type:String,
-        required:true,
+        required:[true,"email must be there"],
         minlength:6,
         lowercase: true,
         unique:true
     },
-    password: String
+    password:{
+        type:String,
+        required:[true,"the password must be there"],
+        minlength:[6,"password must be of 6 characters"]
+    },
+    role:{
+        type:String,
+        enum:["mentor","student","admin"],
+        default:"mentor"
+    }
 });
 const Users = mongoose.model("user", userSchema);
 
